@@ -1,6 +1,52 @@
 /* =====================================================================
    БАЗОВЫЕ СТИЛИ
    ===================================================================== */
+/* Защита от вылезания элементов за края экрана */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+
+    /* Уменьшаем гигантские заголовки, чтобы слова не рвались */
+    h1 {
+        font-size: 32px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Делаем аккуратные отступы по краям экрана */
+    section,
+    header,
+    footer,
+    .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* Перестраиваем шапку и главный экран в одну колонку */
+    header,
+    .hero,
+    .grid,
+    .columns,
+    .cards {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+
+    /* Растягиваем кнопки на всю ширину для удобного нажатия пальцем */
+    .btn,
+    button,
+    a.button {
+        width: 100%;
+        text-align: center;
+    }
+}
 
 html {
     scroll-behavior: smooth;
