@@ -1,0 +1,152 @@
+*{
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+*,*:before,*:after{
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+:focus, :active {outline: none;}
+a:focus, a:active {outline: none;}
+
+nav,footer,header,aside {display: block;}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1;
+    font-size: 14px;
+    -ms-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+input,button,textarea {font-family: inherit;}
+
+input::-ms-clear{display: none;}
+button{cursor: pointer;}
+button::-moz-focus-inner {padding:0;border:0;}
+a,a:visited{text-decoration: none;}
+a, a:hover{text-decoration: none;}
+ul li{list-style:none}
+img{vertical-align: top;}
+
+h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: 400;}
+
+body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: #FAF7F2;
+    color: #2C1E16;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Отступ при переходе по якорям, чтобы фиксированная шапка не перекрывала заголовки */
+section[id] {
+    scroll-margin-top: 88px;
+}
+
+/* =====================================================================
+   АНИМАЦИИ
+   ===================================================================== */
+
+/* Появление всплывающего уведомления */
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-show {
+    animation: toastIn 0.35s ease-out forwards;
+}
+
+/* =====================================================================
+   МОБИЛЬНОЕ МЕНЮ
+   ===================================================================== */
+
+#mobileMenu {
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+/* =====================================================================
+   ФОРМЫ
+   ===================================================================== */
+
+/* Стилизация нативных полей даты/времени под светлую тему */
+input[type="date"],
+input[type="time"] {
+    color-scheme: light;
+}
+
+/* Убираем стрелки у input[type="number"] (на будущее) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* =====================================================================
+   ДОПОЛНИТЕЛЬНЫЕ УТИЛИТЫ
+   ===================================================================== */
+
+/* Плавное появление панелей табов */
+.tab-panel:not(.hidden) {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Защита от вылезания элементов за края экрана */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  /* Уменьшаем гигантские заголовки, чтобы слова не рвались */
+  h1 {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Делаем аккуратные отступы по краям экрана */
+  section, header, footer, .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Перестраиваем шапку и главный экран в одну колонку */
+  header, .hero, .grid, .columns, .cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  /* Растягиваем кнопки на всю ширину для удобного нажатия пальцем */
+  .btn, button, a.button {
+    width: 100%;
+    text-align: center;
+  }
+}
