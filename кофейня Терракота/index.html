@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" type="image/png" href="c:\Users\Alex\Desktop\HTML\кофейня Терракота\IMAGES\images.png">
+     <title>Кофейня «Терракота» — крафтовый кофе и выпечка</title>
+
+     <!-- Tailwind CSS (CDN) -->
+     <script src="https://cdn.tailwindcss.com"></script>
+
+     <!-- Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+     <!-- Настройка Tailwind -->
+     <script>
+          tailwind.config = {
+               theme: {
+                    extend: {
+                         colors: {
+                              cream: '#FAF7F2',
+                              choco: '#2C1E16',
+                              caramel: '#C87D55',
+                              caramelDark: '#B06944',
+                              latte: '#EFE6DA',
+                         },
+                         fontFamily: {
+                              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                              sans: ['Manrope', 'system-ui', 'sans-serif'],
+                         }
+                    }
+               }
+          };
+     </script>
+
+     <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-cream text-choco antialiased">
+
+     <!-- =====================================================================
+       СЕКЦИЯ: ШАПКА
+       ===================================================================== -->
+     <header class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-latte">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="flex items-center justify-between h-16 md:h-20">
+
+                    <a href="#hero" class="flex items-center gap-2 group">
+                         <span
+                              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-caramel text-cream font-serif text-lg">Т</span>
+                         <span
+                              class="font-serif text-xl md:text-2xl font-semibold tracking-wide group-hover:text-caramel transition-colors">Терракота</span>
+                    </a>
+
+                    <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                         <a href="#about" class="hover:text-caramel transition-colors">О нас</a>
+                         <a href="#menu" class="hover:text-caramel transition-colors">Меню</a>
+                         <a href="#gallery" class="hover:text-caramel transition-colors">Атмосфера</a>
+                         <a href="#contacts" class="hover:text-caramel transition-colors">Контакты</a>
+                    </nav>
+
+                    <a href="#booking"
+                         class="hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-caramel text-cream text-sm font-semibold shadow-sm hover:bg-caramelDark transition-colors">
+                         Забронировать столик
+                    </a>
+
+                    <button id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false"
+                         class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg hover:bg-latte transition-colors">
+                         <svg id="burgerIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
+                              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                         </svg>
+                    </button>
+               </div>
+          </div>
+
+          <!-- Мобильное меню: инлайн-стили вместо Tailwind-классов max-h-0/opacity-0 -->
+          <div id="mobileMenu" class="md:hidden overflow-hidden bg-cream border-t border-latte"
+               style="max-height: 0; opacity: 0; transition: max-height .35s ease, opacity .25s ease;">
+               <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium">
+                    <a href="#about" class="mobile-link px-3 py-3 rounded-lg hover:bg-latte transition-colors">О нас</a>
+                    <a href="#menu" class="mobile-link px-3 py-3 rounded-lg hover:bg-latte transition-colors">Меню</a>
+                    <a href="#gallery"
+                         class="mobile-link px-3 py-3 rounded-lg hover:bg-latte transition-colors">Атмосфера</a>
+                    <a href="#contacts"
+                         class="mobile-link px-3 py-3 rounded-lg hover:bg-latte transition-colors">Контакты</a>
+                    <a href="#booking"
+                         class="mobile-link mt-2 px-3 py-3 rounded-full bg-caramel text-cream text-center font-semibold hover:bg-caramelDark transition-colors">
+                         Забронировать столик
+                    </a>
+               </nav>
+          </div>
+     </header>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: HERO
+       ===================================================================== -->
+     <section id="hero" class="pt-24 md:pt-28 pb-16 md:pb-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                    <div class="order-2 lg:order-1">
+                         <p
+                              class="inline-block mb-5 px-4 py-1.5 rounded-full bg-latte text-caramelDark text-xs font-semibold tracking-widest uppercase">
+                              Спешелти-кофейня в центре города
+                         </p>
+                         <h1
+                              class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight">
+                              Кофе, который<br class="hidden sm:block"> хочется пить<br class="hidden sm:block"> <span
+                                   class="text-caramel">не спеша</span>
+                         </h1>
+                         <p class="mt-6 text-base sm:text-lg leading-relaxed text-choco/75 max-w-xl">
+                              Обжариваем зерно небольшими партиями, печём десерты каждое утро и создаём уютное место,
+                              где приятно работать, встречаться и просто быть.
+                         </p>
+
+                         <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                              <a href="#menu"
+                                   class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-caramel text-cream font-semibold shadow-sm hover:bg-caramelDark transition-colors">
+                                   Посмотреть меню
+                              </a>
+                              <a href="#contacts"
+                                   class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border-2 border-choco/15 text-choco font-semibold hover:border-caramel hover:text-caramel transition-colors">
+                                   Как нас найти
+                              </a>
+                         </div>
+
+                         <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-sm text-choco/70">
+                              <div class="flex items-center gap-2">
+                                   <span class="w-2 h-2 rounded-full bg-caramel"></span> Свежая обжарка каждый день
+                              </div>
+                              <div class="flex items-center gap-2">
+                                   <span class="w-2 h-2 rounded-full bg-caramel"></span> Десерты собственного
+                                   производства
+                              </div>
+                              <div class="flex items-center gap-2">
+                                   <span class="w-2 h-2 rounded-full bg-caramel"></span> Wi-Fi и розетки у каждого стола
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="order-1 lg:order-2">
+                         <div class="relative">
+                              <div class="absolute -inset-3 bg-latte rounded-[2rem] rotate-2 hidden sm:block"></div>
+                              <img src="IMAGES/images1.jpg" alt="Атмосфера кофейни"
+                                   class="relative w-full h-72 sm:h-96 lg:h-[540px] object-cover rounded-[2rem] shadow-xl"
+                                   loading="eager" />
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: О НАС
+       ===================================================================== -->
+     <section id="about" class="py-16 md:py-24 bg-white/60">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+               <div class="max-w-2xl mx-auto text-center mb-12 md:mb-16">
+                    <p class="text-caramelDark text-xs font-semibold tracking-widest uppercase mb-3">О нас</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+                         Маленькая кофейня<br class="hidden sm:block"> с большим вниманием к деталям
+                    </h2>
+               </div>
+
+               <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+                    <div
+                         class="group p-8 rounded-3xl bg-cream border border-latte hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                         <div
+                              class="w-14 h-14 rounded-2xl bg-caramel/10 text-caramel flex items-center justify-center mb-6 group-hover:bg-caramel group-hover:text-cream transition-colors">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24"
+                                   stroke="currentColor" stroke-width="1.6">
+                                   <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 3c2.5 3.5 2.5 7.5 0 11-2.5-3.5-2.5-7.5 0-11z" />
+                                   <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M5 8c4 .5 6.5 3 7 7-4-.5-6.5-3-7-7z" />
+                                   <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19 8c-4 .5-6.5 3-7 7 4-.5 6.5-3 7-7z" />
+                              </svg>
+                         </div>
+                         <h3 class="font-serif text-xl font-semibold mb-3">Свежая обжарка</h3>
+                         <p class="text-choco/70 leading-relaxed text-sm">
+                              Зерно обжариваем партиями по 5 кг прямо в кофейне. На полке всегда есть моносорта
+                              и сезонные бленды — можно попробовать и купить домой.
+                         </p>
+                    </div>
+
+                    <div
+                         class="group p-8 rounded-3xl bg-cream border border-latte hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                         <div
+                              class="w-14 h-14 rounded-2xl bg-caramel/10 text-caramel flex items-center justify-center mb-6 group-hover:bg-caramel group-hover:text-cream transition-colors">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24"
+                                   stroke="currentColor" stroke-width="1.6">
+                                   <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 20h16M5 20v-5a7 7 0 0114 0v5M12 8V5M12 5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                              </svg>
+                         </div>
+                         <h3 class="font-serif text-xl font-semibold mb-3">Авторские десерты</h3>
+                         <p class="text-choco/70 leading-relaxed text-sm">
+                              Круассаны, тарты и сезонные десерты печём каждое утро. Меню меняется —
+                              заглядывайте за новинками и любимыми классиками.
+                         </p>
+                    </div>
+
+                    <div
+                         class="group p-8 rounded-3xl bg-cream border border-latte hover:shadow-lg hover:-translate-y-1 transition-all duration-300 sm:col-span-2 lg:col-span-1">
+                         <div
+                              class="w-14 h-14 rounded-2xl bg-caramel/10 text-caramel flex items-center justify-center mb-6 group-hover:bg-caramel group-hover:text-cream transition-colors">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24"
+                                   stroke="currentColor" stroke-width="1.6">
+                                   <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M5 12.5a10 10 0 0114 0M8 15.5a6 6 0 018 0M12 18.5h.01" />
+                              </svg>
+                         </div>
+                         <h3 class="font-serif text-xl font-semibold mb-3">Уютная зона для работы</h3>
+                         <p class="text-choco/70 leading-relaxed text-sm">
+                              Быстрый Wi-Fi, розетки у каждого стола и мягкий свет. Приходите с ноутбуком —
+                              у нас можно спокойно поработать за чашкой кофе.
+                         </p>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: МЕНЮ
+       ===================================================================== -->
+     <section id="menu" class="py-16 md:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+               <div class="max-w-2xl mx-auto text-center mb-10 md:mb-14">
+                    <p class="text-caramelDark text-xs font-semibold tracking-widest uppercase mb-3">Меню</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+                         Что попробовать сегодня
+                    </h2>
+                    <p class="mt-4 text-choco/70">
+                         Небольшое, но продуманное меню: классика, авторские напитки и выпечка.
+                    </p>
+               </div>
+
+               <div class="flex justify-center mb-10">
+                    <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-full bg-latte/70">
+                         <button type="button" data-tab="classic"
+                              class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold transition-colors bg-caramel text-cream shadow-sm">
+                              Классика
+                         </button>
+                         <button type="button" data-tab="signature"
+                              class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold transition-colors text-choco/70 hover:text-choco">
+                              Авторский кофе
+                         </button>
+                         <button type="button" data-tab="bakery"
+                              class="tab-btn px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold transition-colors text-choco/70 hover:text-choco">
+                              Выпечка и десерты
+                         </button>
+                    </div>
+               </div>
+
+               <div class="max-w-4xl mx-auto">
+
+                    <!-- Таб 1: Классика -->
+                    <div data-panel="classic" class="tab-panel">
+                         <div class="grid sm:grid-cols-2 gap-x-10 gap-y-2">
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Эспрессо</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Двойной шот, плотное тело, шоколадный
+                                             финиш</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">180 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Американо</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо с горячей водой, мягкая
+                                             кислотность</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">220 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Капучино</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо, молоко, бархатная молочная
+                                             пенка</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">280 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Флэт уайт</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Двойной эспрессо и тонкий слой молока
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">300 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Латте</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Мягкий, молочный, с лёгкой сладостью</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">300 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Фильтр-кофе</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Альтернатива, сезонное зерно, яркая
+                                             чашка</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">250 ₽</span>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Таб 2: Авторский кофе -->
+                    <div data-panel="signature" class="tab-panel hidden">
+                         <div class="grid sm:grid-cols-2 gap-x-10 gap-y-2">
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Карамельный раф</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо, сливки, солёная карамель</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">360 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Лавандовый латте</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо, молоко, домашний сироп лаванды
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">340 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Апельсиновый эспрессо-тоник</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо, тоник, свежий апельсин</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">350 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Мокко с тёмным шоколадом</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Эспрессо, какао, молоко, тёмный шоколад
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">340 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Матча-латте</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Церемониальная матча, молоко на выбор
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">330 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Холодный чай с ягодами</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Каркаде, смородина, мята, лёд</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">260 ₽</span>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Таб 3: Выпечка -->
+                    <div data-panel="bakery" class="tab-panel hidden">
+                         <div class="grid sm:grid-cols-2 gap-x-10 gap-y-2">
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Круассан с миндалём</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Слоёное тесто, миндальный крем,
+                                             миндальные лепестки</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">240 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Тарт с лимонным кремом</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Песочная основа, лимонный курд, меренга
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">290 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Брауни</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Тёмный шоколад, грецкий орех, влажная
+                                             текстура</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">220 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Синнабон</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Дрожжевое тесто, корица, сливочная
+                                             глазурь</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">210 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Чизкейк «Нью-Йорк»</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Сливочный сыр, песочная основа, ваниль
+                                        </p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">320 ₽</span>
+                              </div>
+                              <div class="flex items-start justify-between gap-4 py-4 border-b border-latte">
+                                   <div>
+                                        <h3 class="font-semibold">Сезонный тарт</h3>
+                                        <p class="text-sm text-choco/60 mt-0.5">Спросите у бариста — состав меняется
+                                             каждую неделю</p>
+                                   </div>
+                                   <span class="font-semibold whitespace-nowrap">310 ₽</span>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: ГАЛЕРЕЯ
+       ===================================================================== -->
+     <section id="gallery" class="py-16 md:py-24 bg-white/60">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+               <div class="max-w-2xl mx-auto text-center mb-10 md:mb-14">
+                    <p class="text-caramelDark text-xs font-semibold tracking-widest uppercase mb-3">Атмосфера</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+                         Тепло, свет и запах кофе
+                    </h2>
+               </div>
+               <div class="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:h-[420px] gap-3 sm:gap-4 lg:gap-5">
+     <!-- Большая картинка слева -->
+     <div class="col-span-2 row-span-2 overflow-hidden rounded-3xl h-64 sm:h-96 lg:h-full">
+          <img src="IMAGES/images2.jpg"
+               alt="Интерьер кофейни"
+               class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" />
+     </div>
+
+     <!-- Верхняя левая маленькая -->
+     <div class="overflow-hidden rounded-3xl h-40 sm:h-56 lg:h-full">
+          <img src="IMAGES/images4.jpg"
+               alt="Бариста готовит кофе"
+               class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" />
+     </div>
+
+     <!-- Верхняя правая маленькая -->
+     <div class="overflow-hidden rounded-3xl h-40 sm:h-56 lg:h-full">
+          <img src="IMAGES/images3.jpg"
+               alt="Свежеиспечённые круассаны"
+               class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" />
+     </div>
+
+     <!-- Нижняя широкая -->
+     <div class="col-span-2 overflow-hidden rounded-3xl h-40 sm:h-56 lg:h-full">
+          <img src="IMAGES/images5.jpg"
+               alt="Чашка кофе с латте-артом"
+               class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" />
+     </div>
+</div>
+
+     </section>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: КОНТАКТЫ + ФОРМА
+       ===================================================================== -->
+     <section id="contacts" class="py-16 md:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+               <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+                    <div>
+                         <p class="text-caramelDark text-xs font-semibold tracking-widest uppercase mb-3">Контакты</p>
+                         <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-6">
+                              Заходите в гости
+                         </h2>
+                         <p class="text-choco/70 leading-relaxed mb-8 max-w-md">
+                              Мы в двух минутах от метро, на тихой улице с деревьями. Если сомневаетесь —
+                              позвоните, подскажем, как добраться.
+                         </p>
+
+                         <ul class="space-y-5 text-sm">
+                              <li class="flex items-start gap-4">
+                                   <span
+                                        class="mt-0.5 w-9 h-9 shrink-0 rounded-full bg-caramel/10 text-caramel flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                             <path stroke-linecap="round" stroke-linejoin="round"
+                                                  d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z" />
+                                             <circle cx="12" cy="10" r="2.5" />
+                                        </svg>
+                                   </span>
+                                   <div>
+                                        <p class="font-semibold">Адрес</p>
+                                        <p class="text-choco/70">г. Москва, ул. Тёплая, 12 (2 мин от метро «Чистые
+                                             пруды»)</p>
+                                   </div>
+                              </li>
+                              <li class="flex items-start gap-4">
+                                   <span
+                                        class="mt-0.5 w-9 h-9 shrink-0 rounded-full bg-caramel/10 text-caramel flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                             <circle cx="12" cy="12" r="9" />
+                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                                        </svg>
+                                   </span>
+                                   <div>
+                                        <p class="font-semibold">График работы</p>
+                                        <p class="text-choco/70">Пн–Пт: 8:00–22:00 · Сб–Вс: 9:00–23:00</p>
+                                   </div>
+                              </li>
+                              <li class="flex items-start gap-4">
+                                   <span
+                                        class="mt-0.5 w-9 h-9 shrink-0 rounded-full bg-caramel/10 text-caramel flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                                             <path stroke-linecap="round" stroke-linejoin="round"
+                                                  d="M4 6l4-2 3 5-2 2a13 13 0 006 6l2-2 5 3-2 4h-1C10 22 2 14 2 7V6h2z" />
+                                        </svg>
+                                   </span>
+                                   <div>
+                                        <p class="font-semibold">Телефон</p>
+                                        <a href="tel:+79991234567"
+                                             class="text-choco/70 hover:text-caramel transition-colors">+7 (999)
+                                             123-45-67</a>
+                                   </div>
+                              </li>
+                         </ul>
+
+                         <div class="mt-8 flex items-center gap-3">
+                              <span class="text-sm text-choco/60 mr-1">Мы в соцсетях:</span>
+                              <a href="#" aria-label="Telegram"
+                                   class="w-10 h-10 rounded-full bg-latte hover:bg-caramel hover:text-cream flex items-center justify-center transition-colors">
+                                   <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                             d="M9.04 15.5l-.38 5.3c.54 0 .78-.23 1.06-.5l2.55-2.45 5.28 3.87c.97.54 1.66.26 1.92-.9L22.9 4.6c.3-1.42-.5-1.98-1.44-1.63L2.7 9.87c-1.38.54-1.36 1.32-.24 1.67l4.8 1.5L18.5 6.1c.5-.33.96-.15.58.18L9.04 15.5z" />
+                                   </svg>
+                              </a>
+                              <a href="#" aria-label="VK"
+                                   class="w-10 h-10 rounded-full bg-latte hover:bg-caramel hover:text-cream flex items-center justify-center transition-colors">
+                                   <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path
+                                             d="M13.16 18c-5.36 0-8.42-3.67-8.55-9.77h2.69c.09 4.48 2.06 6.38 3.62 6.77V8.23h2.53v3.86c1.54-.17 3.16-1.92 3.71-3.86h2.52a7.44 7.44 0 01-3.41 4.87 7.7 7.7 0 013.99 4.9h-2.78c-.52-1.87-1.99-3.31-3.89-3.5V18h-.43z" />
+                                   </svg>
+                              </a>
+                              <a href="#" aria-label="Instagram"
+                                   class="w-10 h-10 rounded-full bg-latte hover:bg-caramel hover:text-cream flex items-center justify-center transition-colors">
+                                   <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                                   </svg>
+                              </a>
+                         </div>
+                    </div>
+
+                    <div id="booking" class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-white border border-latte shadow-sm">
+                         <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-2">Забронировать столик</h3>
+                         <p class="text-choco/60 text-sm mb-6">Оставьте заявку — мы свяжемся и подтвердим бронь.</p>
+
+                         <form id="bookingForm" class="space-y-4" novalidate>
+                              <div>
+                                   <label for="name" class="block text-sm font-medium mb-1.5">Ваше имя</label>
+                                   <input id="name" name="name" type="text" required placeholder="Анна"
+                                        class="w-full px-4 py-3 rounded-xl bg-cream border border-latte focus:border-caramel focus:ring-2 focus:ring-caramel/20 outline-none transition" />
+                              </div>
+
+                              <div>
+                                   <label for="phone" class="block text-sm font-medium mb-1.5">Телефон</label>
+                                   <input id="phone" name="phone" type="tel" required placeholder="+7 (___) ___-__-__"
+                                        class="w-full px-4 py-3 rounded-xl bg-cream border border-latte focus:border-caramel focus:ring-2 focus:ring-caramel/20 outline-none transition" />
+                              </div>
+
+                              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                   <div>
+                                        <label for="date" class="block text-sm font-medium mb-1.5">Дата</label>
+                                        <input id="date" name="date" type="date" required
+                                             class="w-full px-4 py-3 rounded-xl bg-cream border border-latte focus:border-caramel focus:ring-2 focus:ring-caramel/20 outline-none transition" />
+                                   </div>
+                                   <div>
+                                        <label for="time" class="block text-sm font-medium mb-1.5">Время</label>
+                                        <input id="time" name="time" type="time" required
+                                             class="w-full px-4 py-3 rounded-xl bg-cream border border-latte focus:border-caramel focus:ring-2 focus:ring-caramel/20 outline-none transition" />
+                                   </div>
+                              </div>
+
+                              <button type="submit"
+                                   class="w-full mt-2 px-6 py-3.5 rounded-full bg-caramel text-cream font-semibold shadow-sm hover:bg-caramelDark transition-colors">
+                                   Забронировать
+                              </button>
+                              <p class="text-xs text-choco/50 text-center pt-1">Нажимая кнопку, вы соглашаетесь на
+                                   обработку персональных данных.</p>
+                         </form>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <!-- =====================================================================
+       СЕКЦИЯ: ПОДВАЛ
+       ===================================================================== -->
+     <footer class="bg-choco text-cream/80">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+               <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+
+                    <div>
+                         <a href="#hero" class="flex items-center gap-2 mb-3">
+                              <span
+                                   class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-caramel text-cream font-serif text-lg">Т</span>
+                              <span class="font-serif text-xl font-semibold text-cream">Терракота</span>
+                         </a>
+                         <p class="text-sm text-cream/60 max-w-xs">
+                              Крафтовая кофейня с собственной обжаркой и свежей выпечкой. Место, куда хочется
+                              возвращаться.
+                         </p>
+                    </div>
+
+                    <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+                         <a href="#about" class="hover:text-caramel transition-colors">О нас</a>
+                         <a href="#menu" class="hover:text-caramel transition-colors">Меню</a>
+                         <a href="#gallery" class="hover:text-caramel transition-colors">Атмосфера</a>
+                         <a href="#contacts" class="hover:text-caramel transition-colors">Контакты</a>
+                    </nav>
+               </div>
+
+               <div
+                    class="mt-10 pt-6 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+                    <p>© <span id="year"></span> Кофейня «Терракота». Все права защищены.</p>
+                    <p>Сделано с любовью к кофе</p>
+               </div>
+          </div>
+     </footer>
+
+     <!-- =====================================================================
+       ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ
+       ===================================================================== -->
+     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden">
+          <div
+               class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-choco text-cream shadow-2xl text-sm font-medium">
+               <span class="w-6 h-6 rounded-full bg-caramel flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor" stroke-width="2.5">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+               </span>
+               <span id="toastText">Спасибо! Столик забронирован</span>
+          </div>
+     </div>
+
+     <script src="script.js"></script>
+</body>
+
+</html>

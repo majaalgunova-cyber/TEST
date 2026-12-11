@@ -1,0 +1,78 @@
+/* =====================================================================
+   БАЗОВЫЕ СТИЛИ
+   ===================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: #FAF7F2;
+    color: #2C1E16;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+    scroll-margin-top: 88px;
+}
+
+/* =====================================================================
+   АНИМАЦИИ
+   ===================================================================== */
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-show {
+    animation: toastIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-panel:not(.hidden) {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* =====================================================================
+   МОБИЛЬНОЕ МЕНЮ
+   ===================================================================== */
+
+#mobileMenu {
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+/* =====================================================================
+   ФОРМЫ
+   ===================================================================== */
+
+input[type="date"],
+input[type="time"] {
+    color-scheme: light;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
